@@ -9,10 +9,10 @@ function getBmiCategory(bmi) {
   if (bmi < 18.5) {
     return { label: 'Underweight', styleClass: 'underweight' };
   }
-  if (bmi < 24.9) {
+  if (bmi <= 24.9) {
     return { label: 'Normal weight', styleClass: 'normal' };
   }
-  if (bmi >= 25 && bmi < 29.9) {
+  if (bmi >= 25 && bmi <= 29.9) {
     return { label: 'Overweight', styleClass: 'overweight' };
   }
   if (bmi >= 30) {
