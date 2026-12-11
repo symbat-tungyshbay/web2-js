@@ -4,8 +4,7 @@ Author: Tungyshbay Symbat, SE-2510
 ## 1.	Create a new Node.js project:
 ![alt text](images/image.png)
 
-## 2.	Create an Express Server: 
-## 3.	Middleware & Request Parsing: 
+## 2-3.	Create an Express Server and Middleware & Request Parsing: 
 ![alt text](images/image-1.png)
 
 ## 4.	Create the BMI Calculator Endpoint:
