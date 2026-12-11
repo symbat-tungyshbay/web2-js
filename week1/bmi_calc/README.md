@@ -1,5 +1,5 @@
+## Author: Tungyshbay Symbat, SE-2510
 **Assignment 1: Server-Side Programming Fundamentals with Node.js**
-Author: Tungyshbay Symbat, SE-2510
 
 ## 1.	Create a new Node.js project:
 ![alt text](images/image.png)
