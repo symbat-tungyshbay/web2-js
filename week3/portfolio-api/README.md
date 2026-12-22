@@ -3,72 +3,73 @@ Group: SE-2510
 
 ## Steps
 1. **Project setup:** initialized with `npm init -y` and installed Express.
-![](screenshots/image.png)
+![](screenshots/image1.png)
 2. **Server:** `app.js` listens on port 3000 and parses JSON with `express.json()`.
+![](screenshots/image2.png)
 3. **MVC:** `models/` manage the data, `controllers/` build responses, `routes/` map endpoints. There are no views because no frontend is required. Shared factory functions avoid repeating CRUD code.
+![](screenshots/image3.png)
 4. **Modular routing:** `profileRoutes.js` and `skillRoutes.js` use `express.Router()`.
+![](screenshots/image4.png)
 5. **CRUD:** implemented for profiles and skills.
+![Get all profiles](screenshots/1.png)
+![Get profile by ID](screenshots/2.png)
+![Create profile](screenshots/3.png)
+![Update profile](screenshots/4.png)
+![Delete profile](screenshots/5.png)
 6. **Middleware and errors:** request logging, ID and field validation, a 404 handler and a central error handler.
+![Missing fields](screenshots/6.png)
+![Invalid email](screenshots/7.png)
+![Invalid ID](screenshots/8.png)
+![Malformed JSON](screenshots/9.png)
+![Profile not found](screenshots/10.png)
+![Unknown route](screenshots/11.png)
 7. **Testing:** import `postman/portfolio.postman_collection.json` into Postman.
-
-## API
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/profiles, /api/skills | List all |
-| GET | /api/profiles/:id, /api/skills/:id | Get one |
-| POST | /api/profiles, /api/skills | Create |
-| PUT | /api/profiles/:id, /api/skills/:id | Replace all fields |
-| DELETE | /api/profiles/:id, /api/skills/:id | Delete |
-
-Profile fields: `name`, `email`, `title`, `biography`. Skill fields: `name`, `level`. All are required strings. IDs are assigned by the server.
-
-Errors are returned as `{ "error": "message" }` with status 400, 404 or 500.
 
 ## Testing screenshots
 ### 1. Get all profiles
 `GET /api/profiles`, expected status **200**
 
-![Get all profiles](screenshots/01.png)
+![Get all profiles](screenshots/1.png)
 
 ### 2. Get profile by ID
 `GET /api/profiles/1`, expected status **200**
 
-![Get profile by ID](screenshots/02.png)
+![Get profile by ID](screenshots/2.png)
 
 ### 3. Create profile
 `POST /api/profiles`, expected status **201**
 
-![Create profile](screenshots/03.png)
+![Create profile](screenshots/3.png)
 
 ### 4. Update profile
 `PUT /api/profiles/2`, expected status **200**
 
-![Update profile](screenshots/04.png)
+![Update profile](screenshots/4.png)
 
 ### 5. Delete profile
 `DELETE /api/profiles/2`, expected status **200**
 
-![Delete profile](screenshots/05.png)
+![Delete profile](screenshots/5.png)
 
 ### 6. Missing fields
 `POST /api/profiles`, expected status **400**
 
-![Missing fields](screenshots/06.png)
+![Missing fields](screenshots/6.png)
 
 ### 7. Invalid email
 `POST /api/profiles`, expected status **400**
 
-![Invalid email](screenshots/07.png)
+![Invalid email](screenshots/7.png)
 
 ### 8. Invalid ID
 `GET /api/profiles/abc`, expected status **400**
 
-![Invalid ID](screenshots/08.png)
+![Invalid ID](screenshots/8.png)
 
 ### 9. Malformed JSON
 `POST /api/profiles`, expected status **400**
 
-![Malformed JSON](screenshots/09.png)
+![Malformed JSON](screenshots/9.png)
 
 ### 10. Profile not found
 `GET /api/profiles/999`, expected status **404**
