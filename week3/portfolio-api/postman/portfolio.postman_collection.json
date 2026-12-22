@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "Portfolio API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get all profiles (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/profiles"
+      }
+    },
+    {
+      "name": "2. Get profile by ID (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/profiles/1"
+      }
+    },
+    {
+      "name": "3. Create profile (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dana Test\",\n  \"email\": \"dana@example.com\",\n  \"title\": \"Developer\",\n  \"biography\": \"Student developer.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Update profile (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/profiles/2",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dana Test\",\n  \"email\": \"dana@example.com\",\n  \"title\": \"Senior Developer\",\n  \"biography\": \"Student developer.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Delete profile (200)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/profiles/2"
+      }
+    },
+    {
+      "name": "6. Missing fields (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dana\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "7. Invalid email (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Dana Test\",\n  \"email\": \"wrong\",\n  \"title\": \"Developer\",\n  \"biography\": \"Student developer.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8. Invalid ID (400)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/profiles/abc"
+      }
+    },
+    {
+      "name": "9. Malformed JSON (400)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/profiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. Profile not found (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/profiles/999"
+      }
+    },
+    {
+      "name": "11. Unknown route (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/unknown"
+      }
+    },
+    {
+      "name": "12. Get all skills (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/skills"
+      }
+    },
+    {
+      "name": "13. Get skill by ID (200)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/skills/1"
+      }
+    },
+    {
+      "name": "14. Create skill (201)",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/skills",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Node.js\",\n  \"level\": \"Beginner\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "15. Update skill (200)",
+      "request": {
+        "method": "PUT",
+        "url": "http://localhost:3000/api/skills/2",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Node.js\",\n  \"level\": \"Intermediate\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16. Delete skill (200)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/skills/2"
+      }
+    }
+  ]
+}
